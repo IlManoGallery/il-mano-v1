@@ -11,7 +11,7 @@
       "id": "black",
       "name": "Vanta Black",
       "hex": "#0e0e0e",
-      "front": "assets/hoodie-black-front.webp",
+      "front": "assets/washed-black-ilmano-hoodie.png",
       "back": "assets/hoodie-black-back.webp",
       "cutout": "assets/gallery/hoodie-black-front.webp",
       "showOnHome": true,
