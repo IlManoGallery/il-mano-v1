@@ -13,7 +13,7 @@
       "hex": "#0e0e0e",
       "front": "assets/washed-black-ilmano-hoodie.png",
       "back": "assets/hoodie-black-back.webp",
-      "cutout": "assets/gallery/hoodie-black-front.webp",
+      "cutout": "assets/washed-black-ilmano-hoodie.png",
       "showOnHome": true,
       "homeBadge": "New"
     },
