@@ -31,9 +31,9 @@
       "id": "blue",
       "name": "Electric Blue",
       "hex": "#1f3a8a",
-      "front": "assets/hoodie-blue-front.webp",
+      "front": "assets/32cbff16-855d-4f7b-9777-e9454f32ca64.png",
       "back": "assets/hoodie-blue-back.webp",
-      "cutout": "assets/gallery/hoodie-blue-front.webp",
+      "cutout": "assets/32cbff16-855d-4f7b-9777-e9454f32ca64.png",
       "showOnHome": true,
       "homeBadge": ""
     },
