@@ -41,9 +41,9 @@
       "id": "brown",
       "name": "Cabalo Brown",
       "hex": "#6b4a2b",
-      "front": "assets/hoodie-brown-front.webp",
+      "front": "assets/caramel-ilmano-embroidered-hoodie.png",
       "back": "assets/hoodie-brown-back.webp",
-      "cutout": "assets/gallery/hoodie-brown-front.webp",
+      "cutout": "assets/caramel-ilmano-embroidered-hoodie.png",
       "showOnHome": true,
       "homeBadge": "Hot"
     }
