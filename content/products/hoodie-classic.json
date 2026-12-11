@@ -21,10 +21,11 @@
       "id": "white",
       "name": "Bone White",
       "hex": "#efeadd",
-      "front": "assets/hoodie-white-front.webp",
+      "front": "assets/a2b549ac-fd29-4158-8051-b1c8eacfaf82.png",
       "back": "assets/hoodie-white-back.webp",
       "showOnHome": true,
-      "homeBadge": ""
+      "homeBadge": "",
+      "cutout": "assets/a2b549ac-fd29-4158-8051-b1c8eacfaf82.png"
     },
     {
       "id": "blue",
