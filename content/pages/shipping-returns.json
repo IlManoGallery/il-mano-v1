@@ -6,35 +6,92 @@
     {
       "heading": "Shipping",
       "id": "shipping",
-      "body": "Complimentary standard shipping on orders over $250.",
+      "body": "Complimentary domestic standard shipping on orders over $250, calculated on the merchandise subtotal after discounts and before taxes.",
       "items": [
         {
-          "q": "Standard",
-          "a": "4–6 business days | $12"
+          "q": "Order processing",
+          "a": "Orders are typically processed within 1–3 business days. Delivery estimates begin once your order has been dispatched."
         },
         {
-          "q": "Express",
-          "a": "2–3 business days | $18"
+          "q": "Standard",
+          "a": "Varies by destination | See checkout"
+        },
+        {
+          "q": "International shipping",
+          "a": "Worldwide shipping is subject to destination restrictions and availability. International orders require confirmed shipping costs before payment."
+        },
+        {
+          "q": "Customs, duties & import taxes",
+          "a": "International orders may be subject to customs duties, import taxes and clearance fees. Please contact our client services team before placing your order if a complete shipping and import charge quotation is not available at checkout."
+        },
+        {
+          "q": "Order tracking",
+          "a": "Tracking information will be provided once your order has been dispatched. If you have questions regarding your shipment, please contact support@ilmanogallery.com."
+        },
+        {
+          "q": "Lost, damaged or missing shipments",
+          "a": "If your order arrives damaged or has not arrived as expected, please contact support@ilmanogallery.com with your order number and details of the issue. Our team will investigate and arrange an appropriate resolution."
+        },
+        {
+          "q": "Shipping delays",
+          "a": "If we are unable to dispatch your order within the promised timeframe, we will notify you and provide cancellation and refund options as required by applicable law."
+        },
+        {
+          "q": "Order cancellations & modifications",
+          "a": "Orders may be cancelled before shipment. To request a cancellation or modification, please contact support@ilmanogallery.com with your order number. Modifications are subject to availability."
         }
       ]
     },
     {
-      "heading": "Returns",
+      "heading": "Returns & exchanges",
       "id": "returns",
       "items": [
         {
           "q": "Return window",
-          "a": "14 days from delivery for a full refund to your original payment method. Limited-run pieces (marked 'Limited') have a 30-day window."
+          "a": "Eligible returns must be initiated within 14 calendar days of delivery. Merchandise must be shipped back within 14 calendar days of initiating the return."
         },
         {
-          "q": "Condition",
-          "a": "Items must be unworn, unwashed, and in original packaging with tags attached."
+          "q": "Return eligibility",
+          "a": "Merchandise must be unworn, except for reasonable try-on, unwashed and unaltered. Original tags, packaging and applicable NFC authentication components must remain intact. An order number or proof of purchase is required. These conditions do not restrict mandatory consumer rights."
         },
         {
           "q": "How to start a return",
-          "a": "Email connorvahedi18@gmail.com with your order number and we'll send a prepaid return label."
+          "a": "Contact support@ilmanogallery.com with your order number and the items you wish to return. Our client services team will provide return instructions and the applicable shipping label."
+        },
+        {
+          "q": "Return shipping",
+          "a": "Customers are responsible for discretionary return shipping costs. IL MANO GALLERY will provide a return shipping label and deduct its disclosed cost from the applicable refund. Return shipping is complimentary for defective or incorrectly fulfilled orders, and where otherwise required by law."
+        },
+        {
+          "q": "Limited editions & special collections",
+          "a": "Return eligibility for limited editions, personalized merchandise and exclusive collaborations may vary by collection. Any special return conditions will be disclosed before purchase and will apply only to the extent permitted by applicable law."
+        },
+        {
+          "q": "Refunds",
+          "a": "Eligible refunds will be issued to the original payment method within 3–5 business days following receipt and inspection of returned merchandise, or sooner where required by law. Additional processing time may be required by your payment provider."
+        },
+        {
+          "q": "Original shipping charges",
+          "a": "Original shipping charges are non-refundable for discretionary returns, unless required by applicable law. Shipping costs will be refunded where the return results from an error by IL MANO GALLERY."
+        },
+        {
+          "q": "Restocking fees",
+          "a": "IL MANO GALLERY does not charge restocking or administrative fees for eligible returns."
+        },
+        {
+          "q": "Exchanges",
+          "a": "Size and color exchanges are subject to availability. Please contact our client services team within the applicable return window for assistance and shipping arrangements."
+        },
+        {
+          "q": "Defective or incorrect merchandise",
+          "a": "If you receive defective or incorrect merchandise, please contact support@ilmanogallery.com with your order number and a description of the issue. Photographs may assist our investigation. We will arrange an appropriate resolution in accordance with applicable consumer rights."
         }
       ]
+    },
+    {
+      "heading": "Client services",
+      "id": "client-services",
+      "body": "For assistance with your order, delivery, return or exchange, please contact our client services team at support@ilmanogallery.com."
     }
   ]
 }
