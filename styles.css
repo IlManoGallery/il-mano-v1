@@ -2332,3 +2332,12 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
     font-size: 10px;
   }
 }
+/* Expanded Shipping & Returns sections */
+
+.info-page--shipping .shipping-table {
+  margin-top: 24px;
+}
+
+.info-page--shipping .info-page__qa {
+  margin-top: 26px;
+}
