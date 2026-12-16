@@ -5,18 +5,16 @@
   "sections": [
     {
       "heading": "Shipping",
+      "id": "shipping",
+      "body": "Complimentary standard shipping on orders over $250.",
       "items": [
         {
           "q": "Standard",
-          "a": "Free on orders over $250, otherwise $12. Delivered in 4–6 business days."
+          "a": "4–6 business days | $12"
         },
         {
           "q": "Express",
-          "a": "$18. Delivered in 2–3 business days."
-        },
-        {
-          "q": "Same Day (LA only)",
-          "a": "$35. Same-day delivery within Los Angeles County for orders placed before 12pm PT."
+          "a": "2–3 business days | $18"
         }
       ]
     },
