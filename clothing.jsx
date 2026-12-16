@@ -31,8 +31,7 @@ const fmt = (n) => "$" + n.toLocaleString("en-US");
 
 // Fly a copy of `imgSrc` from `fromEl` to the nav bag, then call done(). Skipped for reduced motion.
 const flyToBag = (fromEl, imgSrc, done) => {
-  const target = document.querySelector(".c-icon");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const target = document.querySelector(".nav__bag svg");  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!fromEl || !target || reduce) { done(); return; }
   const a = fromEl.getBoundingClientRect(), b = target.getBoundingClientRect();
   const size = Math.min(110, a.width, a.height);
@@ -173,7 +172,6 @@ const ClothingPage = () => {
   const toastTimer = React.useRef(0);
   const [view, setView] = React.useState(null);        // { product, colorId } — in-page product view
   const [bump, setBump] = React.useState(false);
-  const [menuOpen, setMenuOpen] = React.useState(false);   // mobile pull-down menu
   const pushedRef = React.useRef(false);
   const bumpTimer = React.useRef(0);
 
@@ -239,30 +237,13 @@ const ClothingPage = () => {
 
   return (
     <>
-      <nav className="c-nav">
-        <button className="c-burger" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)}>
-          <span /><span />
-        </button>
-        <div className="c-nav__l">
-          <a href="/clothing" className="is-current">Clothing</a>
-          <a href="/gallery">Gallery</a>
-          <a href="/our-story">Our Story</a>
-        </div>
-        <a href="/" className="c-nav__mark">IL MANO</a>
-        <div className="c-nav__r">
-          <a href="/#bag" className={"c-icon" + (bump ? " is-bump" : "")} aria-label={`Bag, ${count} items`}>
-            <I n="bag" s={24} />
-            {count > 0 && <span className="c-badge" key={count}>{count}</span>}
-          </a>
-        </div>
-      </nav>
-
-      <div className={"c-menu" + (menuOpen ? " is-open" : "")}>
-        <a href="/clothing" className="is-current" onClick={() => setMenuOpen(false)}>Clothing</a>
-        <a href="/gallery">Gallery</a>
-        <a href="/our-story">Our Story</a>
-        <a href="/faq">FAQ</a>
-      </div>
+      <div className={"c-shared-nav" + (bump ? " is-bump" : "")}>
+  <Nav
+    cartCount={count}
+    onOpenCart={() => { window.location.href = "/#bag"; }}
+    transparent={false}
+  />
+</div>
 
       <header className="c-head">
         <h1>CLOTHING</h1>
