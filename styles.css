@@ -2247,3 +2247,88 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
   .pc-prod video { aspect-ratio: 4 / 5; }
   .pc-hero__media { min-height: 120vw; }
 }
+/* Shipping & Returns — dedicated page styling */
+
+.info-page--shipping .info-page__head {
+  margin-bottom: 24px;
+}
+
+.info-page--shipping .info-page__section {
+  padding: 32px 0;
+  border-top: 1px solid #D4D0C9;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
+.info-page--shipping .info-page__section:first-child {
+  padding-top: 24px;
+  border-top: none;
+}
+
+.info-page--shipping .info-page__section h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.info-page--shipping .info-page__intro,
+.info-page--shipping .info-page__qa p,
+.info-page--shipping .info-page__section > p {
+  color: #514D47;
+}
+
+/* Shipping comparison table */
+
+.shipping-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  text-align: left;
+}
+
+.shipping-table th {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #514D47;
+}
+
+.shipping-table th,
+.shipping-table td {
+  padding: 16px 8px;
+  border-bottom: 1px solid #D4D0C9;
+  vertical-align: top;
+}
+
+.shipping-table th:first-child,
+.shipping-table td:first-child {
+  padding-left: 0;
+  width: 32%;
+}
+
+.shipping-table th:last-child,
+.shipping-table td:last-child {
+  padding-right: 0;
+  width: 20%;
+  text-align: right;
+}
+
+.info-page--shipping .shipping-note {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #514D47;
+}
+
+@media (max-width: 600px) {
+  .info-page--shipping .info-page__section h2 {
+    font-size: 28px;
+  }
+
+  .shipping-table {
+    font-size: 13px;
+  }
+
+  .shipping-table th {
+    font-size: 10px;
+  }
+}
