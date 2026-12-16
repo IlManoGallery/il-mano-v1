@@ -17,8 +17,7 @@
         { "label": "Returns", "href": "/shipping-returns#returns" },
         { "label": "Size Guide", "href": "/faq#sizing" },
         { "label": "Track Order (FedEx)", "href": "https://www.fedex.com/fedextrack/" },
-        { "label": "Contact", "href": "mailto:connorvahedi18@gmail.com,oncaldarella@gmail.com" }
-      ]
+{ "kind": "email", "url": "mailto:info@ilmanogallery.com" }      ]
     }
   ],
   "regionHeading": "Region",
