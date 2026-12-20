@@ -324,14 +324,17 @@ const ClothingPage = () => {
               </li>
             );
           })}
-        </ul>
+                </ul>
       )}
+
+      <Footer />
 
       {view && (
         <ProductView key={view.product.id} product={view.product} initialColor={view.colorId}
                      onClose={closeView}
                      onAdd={(product, colorId, size, el, img) => addToBag(product, size, colorId, el, img)} />
       )}
+
 
       {sheet && (
         <div className="c-sheet" role="dialog" aria-label="Select size" onClick={() => setSheet(null)}>
