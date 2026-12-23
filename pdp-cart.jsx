@@ -64,10 +64,7 @@ const PDP = ({ state, onClose, onAdd, products }) => {
           <h1 className="pdp__name">{product.name}</h1>
           <div className="pdp__price-row">
             <div className="pdp__price">{fmtPrice(product.price)}</div>
-            <div className="pdp__rating">
-              <Icon name="star" size={11}/>
-              {product.rating.toFixed(1)} · {product.reviews} reviews
-            </div>
+    
           </div>
 
           <div className="opt-block">
