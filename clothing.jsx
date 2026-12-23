@@ -112,7 +112,6 @@ const ProductView = ({ product, initialColor, onClose, onAdd }) => {
           <h1 className="c-pdp__name">{product.name}</h1>
           <div className="c-pdp__price-row">
             <span className="c-pdp__price">{fmt(product.price)}</span>
-            <span className="c-pdp__rating">★ {product.rating.toFixed(1)} · {product.reviews} reviews</span>
           </div>
 
           <div className="c-opt">
