@@ -6,7 +6,7 @@ const MID = "#8c8780";
 const BG = "#f5f4f0";
 const LINE = "#ddd8cc";
 // Contact address shown in the order email. Set CONTACT_EMAIL in Vercel to change it.
-const CONTACT = process.env.CONTACT_EMAIL || "connorvahedi18@gmail.com";
+const CONTACT = process.env.CONTACT_EMAIL || "support@ilmanogallery.com";
 const TOBACCO = "#6b4a2b";
 
 // Customer-typed text goes into HTML — escape it.
