@@ -235,8 +235,10 @@ const ClothingPage = () => {
   const toggleWish = (id) => setWish(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
 
   return (
-    <>
-      <div className={"c-shared-nav" + (bump ? " is-bump" : "")}>
+  <>
+    {!view && !sheet && <NewsletterSlideIn />}
+
+    <div className={"c-shared-nav" + (bump ? " is-bump" : "")}>
   <Nav
     cartCount={count}
     onOpenCart={() => { window.location.href = "/#bag"; }}
