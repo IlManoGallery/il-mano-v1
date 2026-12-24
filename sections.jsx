@@ -369,7 +369,7 @@ const useNewsletter = (source) => {
    for 30 days; a signup is remembered permanently. */
 const NEWS_KEY = "ilmano-newsletter";
 const NEWS_DELAY_MS = 20000;
-const NEWS_SNOOZE_MS = 30 * 24 * 60 * 60 * 1000;
+const NEWS_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 const NewsletterSlideIn = () => {
   const [open, setOpen] = React.useState(false);
   const news = useNewsletter("slide-in");
