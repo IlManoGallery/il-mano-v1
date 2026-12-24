@@ -94,7 +94,7 @@ module.exports = async (req, res) => {
         end
       end
 
-      // Previously unsubscribed contacts must verify first.
+   -- Previously unsubscribed contacts must verify first.
       if existing == 0 and meta.status == "unsubscribed" then
         return 3
       end
