@@ -366,7 +366,7 @@ const useNewsletter = (source) => {
 
 /* Low-key slide-in: appears ~20s after landing, once, bottom-right. Waits for the
    cookie notice to be dismissed so the two never stack. Dismissal is remembered
-   for 30 days; a signup is remembered permanently. */
+   for 7 days; a signup is remembered permanently. */
 const NEWS_KEY = "ilmano-newsletter";
 const NEWS_DELAY_MS = 20000;
 const NEWS_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
@@ -374,19 +374,38 @@ const NewsletterSlideIn = () => {
   const [open, setOpen] = React.useState(false);
   const news = useNewsletter("slide-in");
   React.useEffect(() => {
+  const eligible = () => {
     try {
       const v = localStorage.getItem(NEWS_KEY);
-      if (v === "joined") return;
-      if (v && Date.now() - Number(v) < NEWS_SNOOZE_MS) return;
+
+      if (v === "joined") return false;
+      if (v && Date.now() - Number(v) < NEWS_SNOOZE_MS) {
+        return false;
+      }
     } catch (e) {}
-    let timer;
-    const arm = () => { timer = setTimeout(() => {
-      // hold off while the cookie notice is still on screen
-      if (document.querySelector(".cookie-notice")) arm(); else setOpen(true);
-    }, NEWS_DELAY_MS); };
-    arm();
-    return () => clearTimeout(timer);
-  }, []);
+
+    return true;
+  };
+
+  if (!eligible()) return;
+
+  let timer;
+
+  const check = () => {
+    if (!eligible()) return;
+
+    if (document.querySelector(".cookie-notice")) {
+      timer = setTimeout(check, 250);
+      return;
+    }
+
+    setOpen(true);
+  };
+
+  timer = setTimeout(check, NEWS_DELAY_MS);
+
+  return () => clearTimeout(timer);
+}, []);
   const close = () => {
     if (news.status !== "done") { try { localStorage.setItem(NEWS_KEY, String(Date.now())); } catch (e) {} }
     setOpen(false);
