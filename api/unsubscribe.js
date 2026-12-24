@@ -1,4 +1,5 @@
 const { getRedis } = require("./_lib/clients");
+const { unsubscribeContact } = require("./_lib/newsletter-contacts");
 
 const SITE = "https://www.ilmanogallery.com";
 
@@ -65,6 +66,7 @@ module.exports = async (req, res) => {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
 
   const token = req.query?.token;
 
@@ -75,7 +77,10 @@ module.exports = async (req, res) => {
     return res.status(405).end();
   }
 
-  if (typeof token !== "string" || !/^[a-f0-9]{64}$/.test(token)) {
+  if (
+    typeof token !== "string" ||
+    !/^[a-f0-9]{64}$/.test(token)
+  ) {
     return res.status(400).send(renderPage(
       "Invalid link.",
       "This unsubscribe link is invalid. Please contact Client Services for assistance.",
@@ -83,24 +88,30 @@ module.exports = async (req, res) => {
     ));
   }
 
+  const confirmForm = `
+    <form method="POST" action="/api/unsubscribe?token=${token}">
+      <button type="submit">UNSUBSCRIBE</button>
+    </form>
+  `;
+
   if (req.method === "GET") {
     return res.status(200).send(renderPage(
       "Manage your subscription.",
       "If you no longer wish to receive updates from IL MANO, please confirm below.",
-      `<form method="POST" action="/api/unsubscribe?token=${token}">
-        <button type="submit">UNSUBSCRIBE</button>
-      </form>`
+      confirmForm
     ));
   }
 
   try {
     const redis = getRedis();
 
-    await redis.eval(`
+    // Remove the active subscription immediately
+    // and record the pending Resend synchronization.
+    const email = await redis.eval(`
       local email = redis.call("HGET", KEYS[1], ARGV[1])
 
       if not email then
-        return 0
+        return false
       end
 
       local raw = redis.call("HGET", KEYS[3], email)
@@ -115,19 +126,58 @@ module.exports = async (req, res) => {
       end
 
       meta.status = "unsubscribed"
-      meta.unsubscribedAt = ARGV[2]
+      meta.unsubscribedAt = meta.unsubscribedAt or ARGV[2]
       meta.unsubscribeToken = nil
 
       redis.call("SREM", KEYS[2], email)
       redis.call("HSET", KEYS[3], email, cjson.encode(meta))
-      redis.call("HDEL", KEYS[1], ARGV[1])
+      redis.call("HSET", KEYS[4], email, ARGV[1])
+
+      return email
+    `, [
+      "ilmano:unsubscribe-tokens",
+      "ilmano:subscribers",
+      "ilmano:subscriber-meta",
+      "ilmano:newsletter-optout-pending"
+    ], [token, new Date().toISOString()]);
+
+    if (typeof email !== "string" || !email) {
+      return res.status(200).send(renderPage(
+        "Link no longer active.",
+        "This unsubscribe link has already been used or is no longer valid. Please contact Client Services if you need assistance.",
+        home
+      ));
+    }
+
+    // Synchronize the unsubscribe request with Resend.
+    try {
+      await unsubscribeContact(email);
+    } catch (e) {
+      console.error("[unsubscribe] Resend synchronization failed");
+
+      return res.status(503).send(renderPage(
+        "Request received.",
+        "Your unsubscribe request has been recorded, but we could not complete synchronization. Please try again or contact support@ilmanogallery.com.",
+        confirmForm
+      ));
+    }
+
+    // Both systems have been updated.
+    // Clear the pending request and invalidate the token.
+    await redis.eval(`
+      local pending = redis.call("HGET", KEYS[2], ARGV[1])
+
+      if pending == ARGV[2] then
+        redis.call("HDEL", KEYS[2], ARGV[1])
+      end
+
+      redis.call("HDEL", KEYS[1], ARGV[2])
 
       return 1
     `, [
       "ilmano:unsubscribe-tokens",
-      "ilmano:subscribers",
-      "ilmano:subscriber-meta"
-    ], [token, new Date().toISOString()]);
+      "ilmano:newsletter-optout-pending"
+    ], [email, token]);
 
     return res.status(200).send(renderPage(
       "You've been unsubscribed.",
