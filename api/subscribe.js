@@ -8,7 +8,12 @@ const {
 const {
   requestResubscription
 } = require("./_lib/newsletter-resubscribe");
+const CONSENT_VERSION = "newsletter-signup-v1";
 
+const CONSENT_TEXT =
+  "By subscribing, you agree to receive email communications from IL MANO. Unsubscribe at any time. View our Privacy Policy.";
+
+const CONSENT_PRIVACY_URL = "/privacy";
 async function sendResubscribeResponse(res, email, source) {
   try {
     await requestResubscription(email, source);
@@ -50,8 +55,8 @@ module.exports = async (req, res) => {
     });
   }
 
-  const { email, source } = req.body || {};
-
+const { email, source, consentVersion } = req.body || {};
+  
   const clean = typeof email === "string"
     ? email.trim().toLowerCase()
     : "";
@@ -64,7 +69,11 @@ module.exports = async (req, res) => {
       error: "Please enter a valid email."
     });
   }
-
+if (consentVersion !== CONSENT_VERSION) {
+  return res.status(400).json({
+    error: "Please refresh the page and try again."
+  });
+}
   try {
     const redis = getRedis();
     const token = randomBytes(32).toString("hex");
@@ -109,13 +118,19 @@ module.exports = async (req, res) => {
         end
       end
 
-      if existing == 0 then
-        meta.at = ARGV[3]
-        meta.source = ARGV[4]
-      else
-        meta.at = meta.at or ARGV[3]
-        meta.source = meta.source or ARGV[4]
-      end
+     if existing == 0 then
+  meta.at = ARGV[3]
+  meta.source = ARGV[4]
+
+  meta.consentedAt = ARGV[3]
+  meta.consentMethod = "newsletter-signup"
+  meta.consentVersion = ARGV[5]
+  meta.consentText = ARGV[6]
+  meta.privacyPolicyUrl = ARGV[7]
+else
+  meta.at = meta.at or ARGV[3]
+  meta.source = meta.source or ARGV[4]
+end
 
       meta.status = "subscribed"
       meta.unsubscribeToken = token
@@ -136,12 +151,15 @@ module.exports = async (req, res) => {
       "ilmano:subscriber-meta",
       "ilmano:unsubscribe-tokens",
       "ilmano:newsletter-optout-pending"
-    ], [
-      clean,
-      token,
-      now,
-      signupSource
-    ]);
+   ], [
+  clean,
+  token,
+  now,
+  signupSource,
+  CONSENT_VERSION,
+  CONSENT_TEXT,
+  CONSENT_PRIVACY_URL
+]);
 
     if (result === -1) {
       return res.status(503).json({
