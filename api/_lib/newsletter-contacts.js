@@ -91,7 +91,69 @@ async function unsubscribeContact(email) {
   );
 }
 
+// Only call this after the customer has verified
+// their resubscription request.
+async function resubscribeContact(email) {
+  const segmentId = process.env.NEWSLETTER_SEGMENT_ID;
+
+  if (!segmentId) {
+    throw new Error("NEWSLETTER_SEGMENT_ID is not set");
+  }
+
+  const contactPath =
+    `/contacts/${encodeURIComponent(email)}`;
+
+  const existing = await resendRequest(
+    contactPath,
+    "GET",
+    undefined,
+    true
+  );
+
+  // Restore the contact if it does not exist in Resend.
+  if (!existing) {
+    await resendRequest("/contacts", "POST", {
+      email,
+      unsubscribed: false,
+      segments: [
+        { id: segmentId }
+      ]
+    });
+
+    return "created";
+  }
+
+  // Ensure the contact belongs to the newsletter segment.
+  const segments = await resendRequest(
+    `${contactPath}/segments`
+  );
+
+  const belongsToSegment = Array.isArray(segments.data) &&
+    segments.data.some(segment => segment.id === segmentId);
+
+  if (!belongsToSegment) {
+    if (segments.has_more) {
+      throw new Error("Segment membership requires review");
+    }
+
+    await resendRequest(
+      `${contactPath}/segments/${encodeURIComponent(segmentId)}`,
+      "POST"
+    );
+  }
+
+  // Restore the verified contact's subscription.
+  await resendRequest(
+    contactPath,
+    "PATCH",
+    { unsubscribed: false }
+  );
+
+  return "resubscribed";
+}
+
 module.exports = {
   subscribeContact,
-  unsubscribeContact
+  unsubscribeContact,
+  resubscribeContact
 };
