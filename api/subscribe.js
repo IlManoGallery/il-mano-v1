@@ -1,5 +1,6 @@
 const { randomBytes } = require("node:crypto");
 const { getRedis, getRatelimit, clientIp } = require("./_lib/clients");
+const { sendWelcomeEmail } = require("./_lib/newsletter");
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
@@ -49,7 +50,7 @@ module.exports = async (req, res) => {
       ? source.slice(0, 30)
       : "unknown";
 
-    await redis.eval(`
+    const result = await redis.eval(`
       local email = ARGV[1]
       local token = ARGV[2]
 
@@ -91,7 +92,11 @@ module.exports = async (req, res) => {
       redis.call("HSET", KEYS[2], email, cjson.encode(meta))
       redis.call("HSET", KEYS[3], token, email)
 
-      return 1
+      if existing == 0 then
+        return 1
+      end
+
+      return 2
     `, [
       "ilmano:subscribers",
       "ilmano:subscriber-meta",
@@ -102,6 +107,16 @@ module.exports = async (req, res) => {
       now,
       signupSource
     ]);
+
+    // Send a welcome email only for a new subscription.
+    if (result === 1) {
+      try {
+        await sendWelcomeEmail(clean, token);
+        console.log("[subscribe] Welcome email accepted by Resend");
+      } catch (e) {
+        console.error("[subscribe] Welcome email failed");
+      }
+    }
 
     return res.status(200).json({ ok: true });
 
