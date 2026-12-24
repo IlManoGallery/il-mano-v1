@@ -73,7 +73,7 @@ async function sendWelcomeEmail(email, token) {
           cellspacing="0"
           cellpadding="0"
           border="0"
-          style="max-width:600;">
+          style="max-width:600px;">
 
          <!-- BRAND HEADER -->
 
