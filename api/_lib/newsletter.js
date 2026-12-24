@@ -66,7 +66,7 @@ async function sendWelcomeEmail(email, token) {
     bgcolor="#FAF8F4">
 
     <tr>
-      <td align="center" style="padding:40px 20px;">
+      <td align="center" style="padding:28px 20px;">
 
         <table role="presentation"
           width="100%"
@@ -79,7 +79,7 @@ async function sendWelcomeEmail(email, token) {
 
 <tr>
   <td align="center"
-    style="padding:44px 10px 38px;">
+    style="padding:30px 10px 30px;">
 
     <div style="
       font-family:Georgia,'Times New Roman',serif;
@@ -108,18 +108,18 @@ async function sendWelcomeEmail(email, token) {
 
           <tr>
             <td align="center"
-              style="padding:60px 18px 54px;">
+              style="padding:44px 18px 44px;">
 
               <h1 style="
-                margin:0 0 30px;
+                margin:0 0 26px;
                 font-family:Georgia,'Times New Roman',serif;
                 font-weight:400;
                 font-size:34px;
                 line-height:1.25;
                 color:#111111;
               ">
-                Welcome to IL MANO.
-              </h1>
+Welcome to IL&nbsp;MANO.
+</h1>
 
               <p style="
                 margin:0 0 26px;
