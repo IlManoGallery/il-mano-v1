@@ -73,40 +73,27 @@ async function sendWelcomeEmail(email, token) {
           cellspacing="0"
           cellpadding="0"
           border="0"
-          style="max-width:600px;">
+          style="max-width:600;">
 
-          <!-- BRAND HEADER -->
+         <!-- BRAND HEADER -->
 
-          <tr>
-            <td align="center"
-              style="padding:44px 10px 38px;">
+<tr>
+  <td align="center"
+    style="padding:44px 10px 38px;">
 
-              <div style="
-                font-family:Georgia,'Times New Roman',serif;
-                font-size:30px;
-                font-weight:400;
-                letter-spacing:7px;
-                line-height:1.4;
-                color:#111111;
-              ">
-                IL MANO
-              </div>
+    <div style="
+      font-family:Georgia,'Times New Roman',serif;
+      font-size:34px;
+      font-weight:400;
+      letter-spacing:5px;
+      line-height:1.4;
+      color:#111111;
+    ">
+      IL MANO
+    </div>
 
-              <div style="
-                font-family:Georgia,'Times New Roman',serif;
-                font-size:11px;
-                font-weight:400;
-                letter-spacing:6px;
-                line-height:1.8;
-                padding-top:8px;
-                color:#111111;
-              ">
-                GALLERY
-              </div>
-
-            </td>
-          </tr>
-
+  </td>
+</tr>
           <!-- TOP DIVIDER -->
 
           <tr>
