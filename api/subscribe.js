@@ -1,44 +1,116 @@
+const { randomBytes } = require("node:crypto");
 const { getRedis, getRatelimit, clientIp } = require("./_lib/clients");
 
-// Newsletter signup. Emails live in a Redis set (dedupes for free) plus a hash
-// with the signup time + source, so you can export them later for any mailer.
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
-    res.status(405).json({ error: "Method not allowed" });
-    return;
+    return res.status(405).json({ error: "Method not allowed" });
   }
 
   try {
-    const { success } = await getRatelimit().limit(clientIp(req));
+    const { success } = await getRatelimit().limit(
+      "newsletter:" + clientIp(req)
+    );
+
     if (!success) {
-      res.status(429).json({ error: "Too many requests. Please try again in a moment." });
-      return;
+      return res.status(429).json({
+        error: "Too many requests. Please try again in a moment."
+      });
     }
   } catch (e) {
-    console.error("[subscribe] rate limit check failed", e);
+    console.error("[subscribe] Rate limit check failed");
+    return res.status(503).json({
+      error: "Please try again in a moment."
+    });
   }
 
   const { email, source } = req.body || {};
-  const clean = typeof email === "string" ? email.trim().toLowerCase().slice(0, 254) : "";
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)) {
-    res.status(400).json({ error: "Please enter a valid email." });
-    return;
+
+  const clean = typeof email === "string"
+    ? email.trim().toLowerCase()
+    : "";
+
+  if (
+    clean.length > 254 ||
+    !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)
+  ) {
+    return res.status(400).json({
+      error: "Please enter a valid email."
+    });
   }
 
   try {
     const redis = getRedis();
-    const added = await redis.sadd("ilmano:subscribers", clean);
-    if (added) {
-      await redis.hset("ilmano:subscriber-meta", {
-        [clean]: JSON.stringify({
-          at: new Date().toISOString(),
-          source: typeof source === "string" ? source.slice(0, 30) : "unknown",
-        }),
-      });
-    }
-    res.status(200).json({ ok: true });
+
+    const token = randomBytes(32).toString("hex");
+
+    const now = new Date().toISOString();
+
+    const signupSource = typeof source === "string"
+      ? source.slice(0, 30)
+      : "unknown";
+
+    await redis.eval(`
+      local email = ARGV[1]
+      local token = ARGV[2]
+
+      local existing = redis.call("SISMEMBER", KEYS[1], email)
+      local raw = redis.call("HGET", KEYS[2], email)
+      local meta = {}
+
+      if raw then
+        local ok, decoded = pcall(cjson.decode, raw)
+
+        if ok and type(decoded) == "table" then
+          meta = decoded
+        end
+      end
+
+      if existing == 1 and meta.unsubscribeToken then
+        local owner = redis.call(
+          "HGET", KEYS[3], meta.unsubscribeToken
+        )
+
+        if owner == email then
+          return 0
+        end
+      end
+
+      if existing == 0 then
+        meta.at = ARGV[3]
+        meta.source = ARGV[4]
+      else
+        meta.at = meta.at or ARGV[3]
+        meta.source = meta.source or ARGV[4]
+      end
+
+      meta.status = "subscribed"
+      meta.unsubscribeToken = token
+      meta.unsubscribedAt = nil
+
+      redis.call("SADD", KEYS[1], email)
+      redis.call("HSET", KEYS[2], email, cjson.encode(meta))
+      redis.call("HSET", KEYS[3], token, email)
+
+      return 1
+    `, [
+      "ilmano:subscribers",
+      "ilmano:subscriber-meta",
+      "ilmano:unsubscribe-tokens"
+    ], [
+      clean,
+      token,
+      now,
+      signupSource
+    ]);
+
+    return res.status(200).json({ ok: true });
+
   } catch (e) {
-    console.error("[subscribe] redis write failed", e);
-    res.status(500).json({ error: "Something went wrong. Please try again." });
+    console.error("[subscribe] Database operation failed");
+
+    return res.status(500).json({
+      error: "Something went wrong. Please try again."
+    });
   }
+};
 };
