@@ -232,7 +232,7 @@ module.exports = async (req, res) => {
   if (req.method === "GET") {
     return res.status(200).send(renderPage(
      "Unsubscribe.",
-"Confirm below to stop receiving newsletter communications from IL MANO.",
+"Confirm below to unsubscribe from IL&nbsp;MANO newsletter updates.",
       confirmForm
     ));
   }
