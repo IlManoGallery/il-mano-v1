@@ -15,13 +15,23 @@ function getStripe() {
 
 function getRedis() {
   if (!_redis) {
-    if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
-      throw new Error("Upstash Redis env vars are not set");
+    const hasUpstashCredentials =
+      process.env.UPSTASH_REDIS_REST_URL &&
+      process.env.UPSTASH_REDIS_REST_TOKEN;
+
+    const url = hasUpstashCredentials
+      ? process.env.UPSTASH_REDIS_REST_URL
+      : process.env.KV_REST_API_URL;
+
+    const token = hasUpstashCredentials
+      ? process.env.UPSTASH_REDIS_REST_TOKEN
+      : process.env.KV_REST_API_TOKEN;
+
+    if (!url || !token) {
+      throw new Error("Redis environment variables are not set");
     }
-    _redis = new Redis({
-      url: process.env.UPSTASH_REDIS_REST_URL,
-      token: process.env.UPSTASH_REDIS_REST_TOKEN,
-    });
+
+    _redis = new Redis({ url, token });
   }
   return _redis;
 }
