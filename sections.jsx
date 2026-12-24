@@ -563,7 +563,29 @@ const Footer = () => {
       : "Subscribe →"}
   </button>
 </form>
-
+<p
+  className="newsletter__consent"
+  style={{
+    margin: "12px 0 0",
+    fontSize: "12px",
+    lineHeight: 1.6,
+    color: "inherit",
+    textAlign: "left"
+  }}
+>
+  By subscribing, you agree to receive email
+  communications from IL MANO. Unsubscribe at any
+  time. View our{" "}
+  <a
+    href="/privacy"
+    style={{
+      color: "inherit",
+      textDecoration: "underline"
+    }}
+  >
+    Privacy Policy
+  </a>.
+</p>
 {news.status === "confirmation" && (
   <p className="newsletter__msg" role="status">
     Check your email to confirm your subscription.
