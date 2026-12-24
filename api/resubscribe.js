@@ -5,7 +5,12 @@ const { resubscribeContact, unsubscribeContact } = require("./_lib/newsletter-co
 const { sendWelcomeEmail } = require("./_lib/newsletter");
 
 const SITE = "https://www.ilmanogallery.com";
+const CONSENT_VERSION = "newsletter-resubscribe-v1";
 
+const CONSENT_TEXT =
+  "By confirming, you agree to receive email communications from IL MANO. Unsubscribe at any time. View our Privacy Policy.";
+
+const CONSENT_PRIVACY_URL = "/privacy";
 function renderPage(title, message, action) {
   return `
 <!DOCTYPE html>
@@ -117,16 +122,27 @@ module.exports = async (req, res) => {
       return expired();
     }
 
-    // Opening the link alone does not restore a subscription.
-    if (req.method === "GET") {
-      return res.status(200).send(renderPage(
-        "Welcome back.",
-        "Confirm below to resume receiving IL MANO newsletter communications.",
-        `<form method="POST" action="/api/resubscribe?token=${token}">
-          <button type="submit">CONFIRM SUBSCRIPTION</button>
-        </form>`
-      ));
-    }
+    /// Opening the link alone does not restore a subscription.
+if (req.method === "GET") {
+  return res.status(200).send(renderPage(
+    "Welcome back.",
+    CONSENT_TEXT.replace(
+      "Privacy Policy",
+      `<a href="${SITE}${CONSENT_PRIVACY_URL}">Privacy Policy</a>`
+    ),
+    `<form method="POST" action="/api/resubscribe?token=${token}&amp;consentVersion=${CONSENT_VERSION}">
+      <button type="submit">CONFIRM SUBSCRIPTION</button>
+    </form>`
+  ));
+}
+
+if (req.query?.consentVersion !== CONSENT_VERSION) {
+  return res.status(400).send(renderPage(
+    "Confirmation required.",
+    "Please review the current subscription disclosure before confirming.",
+    `<a class="button" href="/api/resubscribe?token=${token}">CONTINUE</a>`
+  ));
+}
 
     const newToken = randomBytes(32).toString("hex");
     const now = new Date().toISOString();
@@ -181,13 +197,19 @@ module.exports = async (req, res) => {
       meta.firstSubscribedAt =
         meta.firstSubscribedAt or meta.at or ARGV[4]
 
-      meta.previousUnsubscribedAt =
-        meta.unsubscribedAt or meta.previousUnsubscribedAt
+    meta.previousUnsubscribedAt =
+  meta.unsubscribedAt or meta.previousUnsubscribedAt
 
-      meta.at = ARGV[4]
-      meta.source = request.source or "resubscribe"
-      meta.status = "subscribed"
-      meta.resubscribeVerifiedAt = ARGV[4]
+meta.at = ARGV[4]
+meta.source = request.source or "resubscribe"
+meta.status = "subscribed"
+meta.resubscribeVerifiedAt = ARGV[4]
+
+meta.resubscribeRequestedAt = request.requestedAt
+meta.resubscribeConsentMethod = "email-confirmation"
+meta.resubscribeConsentVersion = ARGV[5]
+meta.resubscribeConsentText = ARGV[6]
+meta.resubscribePrivacyPolicyUrl = ARGV[7]
       meta.unsubscribeToken = ARGV[3]
       meta.unsubscribedAt = nil
       meta.resendSync = "pending"
@@ -207,11 +229,14 @@ module.exports = async (req, res) => {
       "ilmano:unsubscribe-tokens",
       "ilmano:newsletter-optout-pending"
     ], [
-      email,
-      token,
-      newToken,
-      now
-    ]);
+  email,
+  token,
+  newToken,
+  now,
+  CONSENT_VERSION,
+  CONSENT_TEXT,
+  CONSENT_PRIVACY_URL
+]);
 
     if (confirmed !== 1) {
       return expired();
