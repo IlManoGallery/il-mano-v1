@@ -483,6 +483,29 @@ const NewsletterSlideIn = ({ resumeOnHome = false }) => {  const [open, setOpen]
               {news.status === "sending" ? "…" : "Join →"}
             </button>
           </form>
+           <p
+  className="news-slide__consent"
+  style={{
+    margin: "12px 0 0",
+    fontSize: "12px",
+    lineHeight: 1.6,
+    color: "#555555",
+    textAlign: "left"
+  }}
+>
+  By subscribing, you agree to receive email
+  communications from IL MANO. Unsubscribe at any
+  time. View our{" "}
+  <a
+    href="/privacy"
+    style={{
+      color: "inherit",
+      textDecoration: "underline"
+    }}
+  >
+    Privacy Policy
+  </a>.
+</p>
           {news.status === "error" && <p className="newsletter__msg">{news.error}</p>}
         </>
       )}
