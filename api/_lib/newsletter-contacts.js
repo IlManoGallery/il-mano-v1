@@ -152,8 +152,74 @@ async function resubscribeContact(email) {
   return "resubscribed";
 }
 
+// Check a contact and repair an incomplete signup
+// without reversing an existing unsubscribe.
+async function reconcileContact(email, pendingSignup) {
+  const segmentId = process.env.NEWSLETTER_SEGMENT_ID;
+
+  if (!segmentId) {
+    throw new Error("NEWSLETTER_SEGMENT_ID is not set");
+  }
+
+  const contactPath =
+    `/contacts/${encodeURIComponent(email)}`;
+
+  const existing = await resendRequest(
+    contactPath,
+    "GET",
+    undefined,
+    true
+  );
+
+  if (!existing) {
+    // Only create a missing contact if its signup
+    // genuinely needs to finish synchronizing.
+    if (pendingSignup) {
+      await resendRequest("/contacts", "POST", {
+        email,
+        unsubscribed: false,
+        segments: [
+          { id: segmentId }
+        ]
+      });
+
+      return "synced";
+    }
+
+    return "missing";
+  }
+
+  // Never automatically override an unsubscribe.
+  if (existing.unsubscribed) {
+    return "unsubscribed";
+  }
+
+  if (pendingSignup) {
+    const segments = await resendRequest(
+      `${contactPath}/segments`
+    );
+
+    const belongsToSegment = Array.isArray(segments.data) &&
+      segments.data.some(segment => segment.id === segmentId);
+
+    if (!belongsToSegment) {
+      if (segments.has_more) {
+        return "review";
+      }
+
+      await resendRequest(
+        `${contactPath}/segments/${encodeURIComponent(segmentId)}`,
+        "POST"
+      );
+    }
+  }
+
+  return "synced";
+}
+
 module.exports = {
   subscribeContact,
   unsubscribeContact,
-  resubscribeContact
+  resubscribeContact,
+  reconcileContact
 };
