@@ -208,8 +208,8 @@ const App = () => {
   return (
     <>
       <CookieNotice />
-      <NewsletterSlideIn />     
-<Nav cartCount={totalQty} onOpenCart={() => setCartOpen(true)} transparent={true} />
+<NewsletterSlideIn resumeOnHome={true} />
+      <Nav cartCount={totalQty} onOpenCart={() => setCartOpen(true)} transparent={true} />
 
       <main>
         <Hero />
