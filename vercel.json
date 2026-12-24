@@ -18,13 +18,19 @@
     {
       "source": "/",
       "has": [
-       {
-  "type": "header",
-  "key": "host",
-  "value": "verify.ilmanogallery.com"
-}
+        {
+          "type": "header",
+          "key": "host",
+          "value": "verify.ilmanogallery.com"
+        }
       ],
-    "destination": "/nfc-video"   
+      "destination": "/nfc-video"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/newsletter-reconcile",
+      "schedule": "0 10 * * *"
     }
   ]
 }
