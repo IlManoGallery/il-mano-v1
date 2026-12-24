@@ -5,6 +5,27 @@ const {
   subscribeContact,
   unsubscribeContact
 } = require("./_lib/newsletter-contacts");
+const {
+  requestResubscription
+} = require("./_lib/newsletter-resubscribe");
+
+async function sendResubscribeResponse(res, email, source) {
+  try {
+    await requestResubscription(email, source);
+
+    return res.status(202).json({
+      ok: true,
+      confirmationRequired: true
+    });
+
+  } catch (e) {
+    console.error("[subscribe] Resubscription request failed");
+
+    return res.status(503).json({
+      error: "Please try again in a few minutes."
+    });
+  }
+}
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
@@ -53,7 +74,6 @@ module.exports = async (req, res) => {
       ? source.slice(0, 30)
       : "unknown";
 
-    // Register the subscriber in Upstash.
     const result = await redis.eval(`
       local email = ARGV[1]
       local token = ARGV[2]
@@ -72,6 +92,11 @@ module.exports = async (req, res) => {
         if ok and type(decoded) == "table" then
           meta = decoded
         end
+      end
+
+      // Previously unsubscribed contacts must verify first.
+      if existing == 0 and meta.status == "unsubscribed" then
+        return 3
       end
 
       if existing == 1 and meta.unsubscribeToken then
@@ -118,19 +143,26 @@ module.exports = async (req, res) => {
       signupSource
     ]);
 
-    // Do not override an unfinished unsubscribe request.
     if (result === -1) {
       return res.status(503).json({
         error: "Please try again later or contact Client Services."
       });
     }
 
-    // Avoid duplicate subscriptions and welcome emails.
     if (result === 0) {
       return res.status(200).json({ ok: true });
     }
 
-    // Synchronize the subscriber with Resend.
+    // Send confirmation instead of automatically resubscribing.
+    if (result === 3) {
+      return sendResubscribeResponse(
+        res,
+        clean,
+        signupSource
+      );
+    }
+
+    // Synchronize new subscribers with Resend.
     try {
       const sync = await subscribeContact(clean);
 
@@ -185,7 +217,7 @@ module.exports = async (req, res) => {
         new Date().toISOString()
       ]);
 
-      // Protect against a concurrent unsubscribe request.
+      // Protect concurrent unsubscribe requests.
       if (finalized === 0 && sync !== "unsubscribed") {
         await redis.hsetnx(
           "ilmano:newsletter-optout-pending",
@@ -208,13 +240,15 @@ module.exports = async (req, res) => {
         ], [clean, token]);
       }
 
+      // Existing Resend opt-outs also require confirmation.
       if (finalized === 2) {
-        return res.status(409).json({
-          error: "Unable to complete signup. Please contact Client Services."
-        });
+        return sendResubscribeResponse(
+          res,
+          clean,
+          signupSource
+        );
       }
 
-      // Send a welcome email only for a successful new subscription.
       if (result === 1 && finalized === 1) {
         try {
           await sendWelcomeEmail(clean, token);
