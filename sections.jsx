@@ -370,8 +370,9 @@ const useNewsletter = (source) => {
 const NEWS_KEY = "ilmano-newsletter";
 const NEWS_DELAY_MS = 20000;
 const NEWS_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
-const NewsletterSlideIn = () => {
-  const [open, setOpen] = React.useState(false);
+const NEWS_SESSION_KEY = "ilmano-newsletter-shown";
+
+const NewsletterSlideIn = ({ resumeOnHome = false }) => {  const [open, setOpen] = React.useState(false);
   const news = useNewsletter("slide-in");
   React.useEffect(() => {
   const eligible = () => {
@@ -399,13 +400,27 @@ const NewsletterSlideIn = () => {
       return;
     }
 
+        try {
+      sessionStorage.setItem(NEWS_SESSION_KEY, "1");
+    } catch (e) {}
+
     setOpen(true);
   };
 
-  timer = setTimeout(check, NEWS_DELAY_MS);
+  let previouslyShown = false;
+
+  try {
+    previouslyShown =
+      sessionStorage.getItem(NEWS_SESSION_KEY) === "1";
+  } catch (e) {}
+
+  timer = setTimeout(
+    check,
+    resumeOnHome && previouslyShown ? 0 : NEWS_DELAY_MS
+  );
 
   return () => clearTimeout(timer);
-}, []);
+}, [resumeOnHome]);
   const close = () => {
     if (news.status !== "done") { try { localStorage.setItem(NEWS_KEY, String(Date.now())); } catch (e) {} }
     setOpen(false);
