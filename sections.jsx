@@ -362,7 +362,11 @@ const useNewsletter = (source) => {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ email, source }),
+body: JSON.stringify({
+  email,
+  source,
+  consentVersion: "newsletter-signup-v1"
+}),      
       });
 
       const j = await r.json().catch(() => ({}));
