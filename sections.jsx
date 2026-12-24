@@ -340,30 +340,60 @@ const Story = ({ pillars }) => {
 /* ─── Newsletter ───────────────────────────────────────────── */
 const useNewsletter = (source) => {
   const [email, setEmail] = React.useState("");
-  const [status, setStatus] = React.useState("idle"); // idle | sending | done | error
+  const [status, setStatus] = React.useState("idle");
   const [error, setError] = React.useState("");
+
   const submit = async (e) => {
     e.preventDefault();
-    if (!email || status === "sending") return;
+
+    if (
+      !email ||
+      status === "sending" ||
+      status === "done" ||
+      status === "confirmation"
+    ) return;
+
+    setError("");
     setStatus("sending");
+
     try {
       const r = await fetch("/api/subscribe", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({ email, source }),
       });
+
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || "Something went wrong.");
-      try { localStorage.setItem(NEWS_KEY, "joined"); } catch (e) {}
+
+      if (!r.ok) {
+        throw new Error(j.error || "Something went wrong.");
+      }
+
+      if (j.confirmationRequired) {
+        try {
+          localStorage.setItem(NEWS_KEY, String(Date.now()));
+        } catch (e) {}
+
+        setStatus("confirmation");
+        return;
+      }
+
+      try {
+        localStorage.setItem(NEWS_KEY, "joined");
+      } catch (e) {}
+
       setStatus("done");
+
     } catch (err) {
       setError(err.message || "Something went wrong.");
       setStatus("error");
     }
   };
+
   return { email, setEmail, status, error, submit };
 };
-
 /* Low-key slide-in: appears ~20s after landing, once, bottom-right. Waits for the
    cookie notice to be dismissed so the two never stack. Dismissal is remembered
    for 7 days; a signup is remembered permanently. */
@@ -436,8 +466,14 @@ const NewsletterSlideIn = ({ resumeOnHome = false }) => {  const [open, setOpen]
       <button className="news-slide__close" onClick={close} aria-label="Close">×</button>
       <div className="news-slide__eyebrow">— Newsletter</div>
       {news.status === "done" ? (
-        <p className="news-slide__title">You're on the list.</p>
-      ) : (
+  <p className="news-slide__title" role="status">
+    You're on the list.
+  </p>
+) : news.status === "confirmation" ? (
+  <p className="news-slide__title" role="status">
+    Check your email to confirm your subscription.
+  </p>
+) : (
         <>
           <p className="news-slide__title">First access to new drops.</p>
           <form className="news-slide__form" onSubmit={news.submit}>
@@ -473,15 +509,49 @@ const Footer = () => {
       <div className="footer__grid">
         <div className="footer__col">
           <p className="footer__tagline"><em>{F.tagline}</em></p>
-          <form className="newsletter" onSubmit={news.submit}>
-            <input type="email" placeholder={F.newsletterPlaceholder} aria-label="Email address"
-                   value={news.email} onChange={(e)=>news.setEmail(e.target.value)}
-                   disabled={news.status === "done"} required />
-            <button type="submit" disabled={news.status === "sending"}>
-              {news.status === "done" ? "Joined ✓" : news.status === "sending" ? "…" : "Subscribe →"}
-            </button>
-          </form>
-          {news.status === "error" && <p className="newsletter__msg">{news.error}</p>}
+         <form className="newsletter" onSubmit={news.submit}>
+  <input
+    type="email"
+    placeholder={F.newsletterPlaceholder}
+    aria-label="Email address"
+    value={news.email}
+    onChange={(e) => news.setEmail(e.target.value)}
+    disabled={
+      news.status === "done" ||
+      news.status === "confirmation"
+    }
+    required
+  />
+
+  <button
+    type="submit"
+    disabled={
+      news.status === "sending" ||
+      news.status === "done" ||
+      news.status === "confirmation"
+    }
+  >
+    {news.status === "done"
+      ? "Joined ✓"
+      : news.status === "confirmation"
+      ? "Check email"
+      : news.status === "sending"
+      ? "…"
+      : "Subscribe →"}
+  </button>
+</form>
+
+{news.status === "confirmation" && (
+  <p className="newsletter__msg" role="status">
+    Check your email to confirm your subscription.
+  </p>
+)}
+
+{news.status === "error" && (
+  <p className="newsletter__msg" role="alert">
+    {news.error}
+  </p>
+)}
           <div className="footer__socials">
             {(F.socials || []).filter(s => SOCIAL_ICONS[s.kind]).map(s => (
               <a key={s.kind} href={s.url || "#"} aria-label={s.kind} {...(/^https?:/.test(s.url) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
