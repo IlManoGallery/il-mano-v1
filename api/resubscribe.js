@@ -1,7 +1,10 @@
 const { randomBytes } = require("node:crypto");
 const { getRedis } = require("./_lib/clients");
 const { resubscribeKeys } = require("./_lib/newsletter-resubscribe");
-const { resubscribeContact, unsubscribeContact } = require("./_lib/newsletter-contacts");
+const {
+  resubscribeContact,
+  unsubscribeContact
+} = require("./_lib/newsletter-contacts");
 const { sendWelcomeEmail } = require("./_lib/newsletter");
 
 const SITE = "https://www.ilmanogallery.com";
@@ -11,6 +14,7 @@ const CONSENT_TEXT =
   "By confirming, you agree to receive email communications from IL MANO. Unsubscribe at any time. View our Privacy Policy.";
 
 const CONSENT_PRIVACY_URL = "/privacy";
+
 function renderPage(title, message, action) {
   return `
 <!DOCTYPE html>
@@ -19,52 +23,193 @@ function renderPage(title, message, action) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} · IL MANO</title>
+
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       background: #FAF8F4;
-      color: #111;
-      font-family: Georgia, serif;
+      color: #111111;
+      font-family: Georgia, "Times New Roman", serif;
       min-height: 100vh;
       display: grid;
       place-items: center;
+      padding: 40px 20px;
     }
+
     main {
-      max-width: 480px;
-      padding: 32px;
+      width: 100%;
+      max-width: 600px;
       text-align: center;
     }
-    h1 {
-      font-size: 38px;
-      font-weight: normal;
-    }
-    p {
-      line-height: 1.7;
-      color: #555;
-    }
+
     .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      font-weight: 400;
       letter-spacing: 5px;
-      font-size: 20px;
+      line-height: 1.4;
+      padding: 30px 10px;
+      white-space: nowrap;
     }
+
+    .content {
+      border-top: 1px solid #D1CCC3;
+      border-bottom: 1px solid #D1CCC3;
+      padding: 44px 18px;
+    }
+
+    h1 {
+      margin: 0 0 26px;
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: #111111;
+    }
+
+    p {
+      margin: 0 auto 38px;
+      max-width: 520px;
+      font-size: 17px;
+      line-height: 1.8;
+      color: #454545;
+      overflow-wrap: anywhere;
+    }
+
+    .content p a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    form {
+      margin: 0;
+    }
+
     button, .button {
       display: inline-block;
-      background: #111;
-      color: #fff;
-      border: 0;
-      padding: 16px 28px;
+      max-width: 100%;
+      background: #111111;
+      color: #ffffff;
+      border: 1px solid #111111;
+      padding: 17px 30px;
+      min-height: 48px;
       text-decoration: none;
-      font-size: 12px;
-      letter-spacing: 2px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      line-height: 1.6;
       cursor: pointer;
+      border-radius: 0;
+      transition: background 0.2s ease;
+    }
+
+    button:hover, .button:hover {
+      background: #333333;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #555555;
+      outline-offset: 4px;
+    }
+
+    footer {
+      padding: 30px 10px 24px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.8;
+      color: #555555;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      margin-bottom: 22px;
+    }
+
+    .footer-links a {
+      color: #454545;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 8px 0;
+    }
+
+    .copyright {
+      font-size: 11px;
+      color: #555555;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 28px 20px;
+      }
+
+      .brand {
+        font-size: 28px;
+        letter-spacing: 4px;
+        padding: 24px 0;
+      }
+
+      .content {
+        padding: 34px 8px;
+      }
+
+      h1 {
+        font-size: 28px;
+        margin-bottom: 22px;
+      }
+
+      p {
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+      }
+
+      button, .button {
+        padding: 16px 22px;
+      }
+
+      footer {
+        padding: 24px 0;
+      }
     }
   </style>
 </head>
+
 <body>
   <main>
-    <div class="brand">IL MANO</div>
-    <h1>${title}</h1>
-    <p>${message}</p>
-    ${action}
+
+    <header class="brand">
+      IL MANO
+    </header>
+
+    <section class="content">
+      <h1>${title}</h1>
+      <p>${message}</p>
+      ${action}
+    </section>
+
+    <footer>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="${SITE}/privacy">Privacy Policy</a>
+        <a href="mailto:support@ilmanogallery.com">Client Services</a>
+      </nav>
+
+      <div class="copyright">
+        &copy; ${new Date().getFullYear()} Il Mano Gallery Inc.
+      </div>
+
+    </footer>
+
   </main>
 </body>
 </html>`;
@@ -122,27 +267,29 @@ module.exports = async (req, res) => {
       return expired();
     }
 
-    /// Opening the link alone does not restore a subscription.
-if (req.method === "GET") {
-  return res.status(200).send(renderPage(
-    "Welcome back.",
-    CONSENT_TEXT.replace(
-      "Privacy Policy",
-      `<a href="${SITE}${CONSENT_PRIVACY_URL}">Privacy Policy</a>`
-    ),
-    `<form method="POST" action="/api/resubscribe?token=${token}&amp;consentVersion=${CONSENT_VERSION}">
-      <button type="submit">CONFIRM SUBSCRIPTION</button>
-    </form>`
-  ));
-}
+    // Opening the link alone does not restore a subscription.
+    if (req.method === "GET") {
+      return res.status(200).send(renderPage(
+        "Welcome back.",
+        CONSENT_TEXT
+          .replace("IL MANO", "IL&nbsp;MANO")
+          .replace(
+            "Privacy Policy",
+            `<a href="${SITE}${CONSENT_PRIVACY_URL}">Privacy Policy</a>`
+          ),
+        `<form method="POST" action="/api/resubscribe?token=${token}&amp;consentVersion=${CONSENT_VERSION}">
+          <button type="submit">CONFIRM SUBSCRIPTION</button>
+        </form>`
+      ));
+    }
 
-if (req.query?.consentVersion !== CONSENT_VERSION) {
-  return res.status(400).send(renderPage(
-    "Confirmation required.",
-    "Please review the current subscription disclosure before confirming.",
-    `<a class="button" href="/api/resubscribe?token=${token}">CONTINUE</a>`
-  ));
-}
+    if (req.query?.consentVersion !== CONSENT_VERSION) {
+      return res.status(400).send(renderPage(
+        "Confirmation required.",
+        "Please review the current subscription disclosure before confirming.",
+        `<a class="button" href="/api/resubscribe?token=${token}">CONTINUE</a>`
+      ));
+    }
 
     const newToken = randomBytes(32).toString("hex");
     const now = new Date().toISOString();
@@ -197,19 +344,20 @@ if (req.query?.consentVersion !== CONSENT_VERSION) {
       meta.firstSubscribedAt =
         meta.firstSubscribedAt or meta.at or ARGV[4]
 
-    meta.previousUnsubscribedAt =
-  meta.unsubscribedAt or meta.previousUnsubscribedAt
+      meta.previousUnsubscribedAt =
+        meta.unsubscribedAt or meta.previousUnsubscribedAt
 
-meta.at = ARGV[4]
-meta.source = request.source or "resubscribe"
-meta.status = "subscribed"
-meta.resubscribeVerifiedAt = ARGV[4]
+      meta.at = ARGV[4]
+      meta.source = request.source or "resubscribe"
+      meta.status = "subscribed"
+      meta.resubscribeVerifiedAt = ARGV[4]
 
-meta.resubscribeRequestedAt = request.requestedAt
-meta.resubscribeConsentMethod = "email-confirmation"
-meta.resubscribeConsentVersion = ARGV[5]
-meta.resubscribeConsentText = ARGV[6]
-meta.resubscribePrivacyPolicyUrl = ARGV[7]
+      meta.resubscribeRequestedAt = request.requestedAt
+      meta.resubscribeConsentMethod = "email-confirmation"
+      meta.resubscribeConsentVersion = ARGV[5]
+      meta.resubscribeConsentText = ARGV[6]
+      meta.resubscribePrivacyPolicyUrl = ARGV[7]
+
       meta.unsubscribeToken = ARGV[3]
       meta.unsubscribedAt = nil
       meta.resendSync = "pending"
@@ -229,14 +377,14 @@ meta.resubscribePrivacyPolicyUrl = ARGV[7]
       "ilmano:unsubscribe-tokens",
       "ilmano:newsletter-optout-pending"
     ], [
-  email,
-  token,
-  newToken,
-  now,
-  CONSENT_VERSION,
-  CONSENT_TEXT,
-  CONSENT_PRIVACY_URL
-]);
+      email,
+      token,
+      newToken,
+      now,
+      CONSENT_VERSION,
+      CONSENT_TEXT,
+      CONSENT_PRIVACY_URL
+    ]);
 
     if (confirmed !== 1) {
       return expired();
@@ -319,7 +467,7 @@ meta.resubscribePrivacyPolicyUrl = ARGV[7]
 
     return res.status(200).send(renderPage(
       "You're subscribed again.",
-      "Welcome back to IL MANO. Your newsletter subscription has been restored.",
+      "Welcome back to IL&nbsp;MANO. Your newsletter subscription has been restored.",
       home
     ));
 
