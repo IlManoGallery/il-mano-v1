@@ -1,6 +1,10 @@
 const { randomBytes } = require("node:crypto");
 const { getRedis, getRatelimit, clientIp } = require("./_lib/clients");
 const { sendWelcomeEmail } = require("./_lib/newsletter");
+const {
+  subscribeContact,
+  unsubscribeContact
+} = require("./_lib/newsletter-contacts");
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
@@ -19,6 +23,7 @@ module.exports = async (req, res) => {
     }
   } catch (e) {
     console.error("[subscribe] Rate limit check failed");
+
     return res.status(503).json({
       error: "Please try again in a moment."
     });
@@ -41,18 +46,21 @@ module.exports = async (req, res) => {
 
   try {
     const redis = getRedis();
-
     const token = randomBytes(32).toString("hex");
-
     const now = new Date().toISOString();
 
     const signupSource = typeof source === "string"
       ? source.slice(0, 30)
       : "unknown";
 
+    // Register the subscriber in Upstash.
     const result = await redis.eval(`
       local email = ARGV[1]
       local token = ARGV[2]
+
+      if redis.call("HEXISTS", KEYS[4], email) == 1 then
+        return -1
+      end
 
       local existing = redis.call("SISMEMBER", KEYS[1], email)
       local raw = redis.call("HGET", KEYS[2], email)
@@ -87,6 +95,7 @@ module.exports = async (req, res) => {
       meta.status = "subscribed"
       meta.unsubscribeToken = token
       meta.unsubscribedAt = nil
+      meta.resendSync = "pending"
 
       redis.call("SADD", KEYS[1], email)
       redis.call("HSET", KEYS[2], email, cjson.encode(meta))
@@ -100,7 +109,8 @@ module.exports = async (req, res) => {
     `, [
       "ilmano:subscribers",
       "ilmano:subscriber-meta",
-      "ilmano:unsubscribe-tokens"
+      "ilmano:unsubscribe-tokens",
+      "ilmano:newsletter-optout-pending"
     ], [
       clean,
       token,
@@ -108,14 +118,117 @@ module.exports = async (req, res) => {
       signupSource
     ]);
 
-    // Send a welcome email only for a new subscription.
-    if (result === 1) {
-      try {
-        await sendWelcomeEmail(clean, token);
-        console.log("[subscribe] Welcome email accepted by Resend");
-      } catch (e) {
-        console.error("[subscribe] Welcome email failed");
+    // Do not override an unfinished unsubscribe request.
+    if (result === -1) {
+      return res.status(503).json({
+        error: "Please try again later or contact Client Services."
+      });
+    }
+
+    // Avoid duplicate subscriptions and welcome emails.
+    if (result === 0) {
+      return res.status(200).json({ ok: true });
+    }
+
+    // Synchronize the subscriber with Resend.
+    try {
+      const sync = await subscribeContact(clean);
+
+      const finalized = await redis.eval(`
+        local email = ARGV[1]
+        local token = ARGV[2]
+        local sync = ARGV[3]
+
+        local raw = redis.call("HGET", KEYS[2], email)
+
+        if not raw then
+          return 0
+        end
+
+        local ok, meta = pcall(cjson.decode, raw)
+
+        if not ok or type(meta) ~= "table" then
+          return 0
+        end
+
+        if meta.unsubscribeToken ~= token or
+           redis.call("SISMEMBER", KEYS[1], email) == 0 then
+          return 0
+        end
+
+        if sync == "unsubscribed" then
+          meta.status = "unsubscribed"
+          meta.unsubscribedAt = ARGV[4]
+          meta.unsubscribeToken = nil
+          meta.resendSync = "suppressed"
+
+          redis.call("SREM", KEYS[1], email)
+          redis.call("HDEL", KEYS[3], token)
+          redis.call("HSET", KEYS[2], email, cjson.encode(meta))
+
+          return 2
+        end
+
+        meta.resendSync = "synced"
+
+        redis.call("HSET", KEYS[2], email, cjson.encode(meta))
+
+        return 1
+      `, [
+        "ilmano:subscribers",
+        "ilmano:subscriber-meta",
+        "ilmano:unsubscribe-tokens"
+      ], [
+        clean,
+        token,
+        sync,
+        new Date().toISOString()
+      ]);
+
+      // Protect against a concurrent unsubscribe request.
+      if (finalized === 0 && sync !== "unsubscribed") {
+        await redis.hsetnx(
+          "ilmano:newsletter-optout-pending",
+          clean,
+          token
+        );
+
+        await unsubscribeContact(clean);
+
+        await redis.eval(`
+          local pending = redis.call("HGET", KEYS[1], ARGV[1])
+
+          if pending == ARGV[2] then
+            redis.call("HDEL", KEYS[1], ARGV[1])
+          end
+
+          return 1
+        `, [
+          "ilmano:newsletter-optout-pending"
+        ], [clean, token]);
       }
+
+      if (finalized === 2) {
+        return res.status(409).json({
+          error: "Unable to complete signup. Please contact Client Services."
+        });
+      }
+
+      // Send a welcome email only for a successful new subscription.
+      if (result === 1 && finalized === 1) {
+        try {
+          await sendWelcomeEmail(clean, token);
+
+          console.log(
+            "[subscribe] Welcome email accepted by Resend"
+          );
+        } catch (e) {
+          console.error("[subscribe] Welcome email failed");
+        }
+      }
+
+    } catch (e) {
+      console.error("[subscribe] Resend synchronization failed");
     }
 
     return res.status(200).json({ ok: true });
