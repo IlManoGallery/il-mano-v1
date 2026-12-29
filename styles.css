@@ -2341,3 +2341,11 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
 .info-page--shipping .info-page__qa {
   margin-top: 26px;
 }
+/* Prevent automatic iOS zoom on newsletter inputs */
+@media (max-width: 820px) {
+  .news-slide__form input,
+  .newsletter input {
+    font-size: 16px;
+    min-width: 0;
+  }
+}
