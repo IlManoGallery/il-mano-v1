@@ -65,11 +65,15 @@ const Nav = ({ cartCount, onOpenCart, transparent, hideUntilScroll }) => {
       </nav>
 
       <div className={"nav-drawer" + (drawerOpen ? " is-open" : "")}>
-        <div className="nav-drawer__links">
-          {NAV_LINKS.map(l => (
-            <a key={l.label} href={l.href} onClick={() => setDrawerOpen(false)}>{l.label}</a>
-          ))}
-        </div>
+       <div className="nav-drawer__links">
+  {NAV_LINKS.map(l => (
+    <a key={l.label} href={l.href} onClick={() => setDrawerOpen(false)}>{l.label}</a>
+  ))}
+
+  <a href="/contact" onClick={() => setDrawerOpen(false)}>
+    Contact Us
+  </a>
+</div>
         <div className="nav-drawer__foot">
           <a href="/shipping-returns" onClick={() => setDrawerOpen(false)}>Shipping &amp; Returns</a>
           <a href="/terms" onClick={() => setDrawerOpen(false)}>Terms</a>
