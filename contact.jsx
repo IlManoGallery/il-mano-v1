@@ -136,7 +136,13 @@ const ContactPage = () => {
                 </div>
               ))}
             </dl>
+<div className="contact-page__help">
+  <p>Need a quick answer?</p>
 
+  <a href="/faq">
+    View our frequently asked questions.
+  </a>
+</div>
           </section>
 
           {/* Contact form */}
@@ -302,12 +308,6 @@ const ContactPage = () => {
 
         </div>
 
-        <div className="contact-page__help">
-          Need a quick answer?{" "}
-          <a href="/faq">
-            View our frequently asked questions.
-          </a>
-        </div>
 
       </main>
 
