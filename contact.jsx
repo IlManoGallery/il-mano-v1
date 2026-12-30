@@ -109,7 +109,13 @@ const ContactPage = () => {
             For assistance with your order, our collections
             or other inquiries, please contact us below.
           </p>
-
+<a
+            className="contact-page__jump"
+            href="#contact-inquiry"
+          >
+            <span>Send an inquiry</span>
+            <span aria-hidden="true">↓</span>
+          </a>
         </header>
 
         <div className="contact-page__grid">
@@ -147,8 +153,11 @@ const ContactPage = () => {
 
           {/* Contact form */}
 
-          <section className="contact-inquiry">
-
+<section
+  className="contact-inquiry"
+  id="contact-inquiry"
+  tabIndex={-1}
+>
             <h2>Send an inquiry</h2>
 
 <form
