@@ -2597,8 +2597,10 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
 }
 
 .contact-page__help p {
-  margin-bottom: 6px;
+  margin-bottom: 7px;
+  font-size: 16px;
   font-weight: 500;
+  line-height: 1.5;
   color: var(--ink);
 }
 
@@ -2698,8 +2700,8 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
   .contact-page__grid::before {
     content: "";
     position: absolute;
-    top: 24px;
-    bottom: 24px;
+    top: 40px;
+    bottom: 40px;
     left: 50%;
     width: 1px;
     background: var(--line);
