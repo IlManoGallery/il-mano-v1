@@ -2660,7 +2660,7 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
     transition: none;
   }
 }
-/* Client Services — desktop column divider */
+/* Client Services — desktop layout balance */
 
 @media (min-width: 821px) {
 
@@ -2673,14 +2673,36 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
     flex-direction: column;
   }
 
+  .contact-directory dl {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .contact-directory__row {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 0 auto;
+  }
+
+  .contact-directory__row:first-child {
+    justify-content: flex-start;
+  }
+
+  .contact-page__help {
+    margin-top: 0;
+    padding-top: 32px;
+  }
+
   .contact-page__grid::before {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: 24px;
+    bottom: 24px;
     left: 50%;
     width: 1px;
-    background: var(--line-strong);
+    background: var(--line);
     pointer-events: none;
   }
 
