@@ -2667,7 +2667,7 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
     bottom: 56px;
     left: 50%;
     width: 1px;
-    background: var(--line-strong);
-    pointer-events: none;
+background: var(--line);
+     pointer-events: none;
   }
 }
