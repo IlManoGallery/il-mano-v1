@@ -230,9 +230,10 @@ module.exports = async (req, res) => {
 
     if (error || !data?.id) {
       console.error("[contact] Resend rejection", {
-        type: error?.name,
-        status: error?.statusCode
-      });
+  type: error?.name,
+  status: error?.statusCode,
+  message: error?.message
+});
 
       throw new Error("Resend rejected inquiry");
     }
