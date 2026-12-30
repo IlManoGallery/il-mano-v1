@@ -55,8 +55,10 @@ const Nav = ({ cartCount, onOpenCart, transparent, hideUntilScroll }) => {
           ))}
         </div>
         <a href="/" className="nav__wordmark" data-screen-label="01 Home">IL MANO</a>
-        <div className="nav__group nav__group--right">
-          <a href="#" className="nav__link nav__bag" aria-label={`Bag, ${cartCount} items`} onClick={(e)=>{e.preventDefault(); onOpenCart();}}>
+<div className="nav__group nav__group--right">
+  <a href="/contact" className="nav__link nav__contact">
+    Contact Us
+  </a>          <a href="#" className="nav__link nav__bag" aria-label={`Bag, ${cartCount} items`} onClick={(e)=>{e.preventDefault(); onOpenCart();}}>
             <Icon name="bag" size={14}/> <span className="nav__bag-label">Bag</span> <span className="nav__bag-count">({String(cartCount).padStart(2,"0")})</span>
           </a>
         </div>
