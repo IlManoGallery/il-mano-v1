@@ -347,10 +347,9 @@ html.intro:not(.intro-done) .news-slide { display: none; }
 .nav-drawer__links a { width: fit-content; }
 .nav-drawer__foot {
   display: flex; gap: 24px; flex-wrap: wrap;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--mid);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.09em;
+  text-transform: uppercase; color: #595959;
 }
-
 .nav__bag-count {
   font-family: var(--font-mono);
   font-size: 10px;
