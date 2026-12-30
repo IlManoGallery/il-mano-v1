@@ -28,6 +28,61 @@ const CONTACT_DIRECTORY = [
 ];
 
 const ContactPage = () => {
+  const [status, setStatus] = React.useState("idle");
+  const [feedback, setFeedback] = React.useState("");
+  const submitting = React.useRef(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (submitting.current) return;
+
+    const form = e.currentTarget;
+    const fields = Object.fromEntries(
+      new FormData(form).entries()
+    );
+
+    submitting.current = true;
+    setStatus("sending");
+    setFeedback("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(fields)
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || result.ok !== true) {
+        throw new Error(
+          result.error ||
+          "We could not confirm your submission. Please contact us by email."
+        );
+      }
+
+      form.reset();
+
+      setStatus("success");
+      setFeedback(
+        "Thank you for contacting IL MANO. Your inquiry has been submitted."
+      );
+
+    } catch (error) {
+      setStatus("error");
+      setFeedback(
+        error.message ||
+        "Unable to submit your inquiry. Please try again."
+      );
+
+    } finally {
+      submitting.current = false;
+    }
+  };
+
   return (
     <>
       <Nav
@@ -90,8 +145,23 @@ const ContactPage = () => {
 
             <h2>Send an inquiry</h2>
 
-            <form className="contact-form">
+<form
+  className="contact-form"
+  onSubmit={handleSubmit}
+>
+  <div hidden style={{ display: "none" }}>
+  <label htmlFor="contact-website">
+    Leave this field empty
+  </label>
 
+  <input
+    id="contact-website"
+    name="website"
+    type="text"
+    tabIndex={-1}
+    autoComplete="off"
+  />
+</div>
               <div className="contact-form__field">
                 <label htmlFor="contact-name">
                   Full name
@@ -209,17 +279,22 @@ const ContactPage = () => {
               </p>
 
               <button
-                className="contact-form__submit"
-                type="button"
-                disabled
-              >
-                Send inquiry →
-              </button>
+  className="contact-form__submit"
+  type="submit"
+  disabled={status === "sending"}
+>
+  {status === "sending"
+    ? "Sending..."
+    : "Send inquiry →"}
+</button>
 
-              <p className="contact-form__status">
-                Online inquiries are temporarily unavailable.
-                Please contact us by email.
-              </p>
+<p
+  className={`contact-form__status contact-form__status--${status}`}
+  role="status"
+  aria-live="polite"
+>
+  {feedback}
+</p>
 
             </form>
 
