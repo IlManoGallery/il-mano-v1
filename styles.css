@@ -2766,6 +2766,6 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
   }
 }
 /* Prevent inquiry section outline on touch navigation */
-#contact-inquiry:focus:not(:focus-visible) {
+#contact-inquiry:focus {
   outline: none;
 }
