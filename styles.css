@@ -2769,3 +2769,14 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
 #contact-inquiry:focus {
   outline: none;
 }
+/* ─── Header contact link ─── */
+
+.nav__contact {
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .nav__contact {
+    display: none;
+  }
+}
