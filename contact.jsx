@@ -98,7 +98,7 @@ const ContactPage = () => {
         <header className="info-page__head">
 
           <div className="section__index">
-            — Contact
+             Contact
           </div>
 
           <h1 className="section__title">
