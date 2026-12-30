@@ -2381,10 +2381,11 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
 .contact-page__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: clamp(40px, 7vw, 96px);
-  padding: 40px 0 56px;
+  padding: 40px 0;
   border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .contact-directory,
@@ -2588,11 +2589,17 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
 /* FAQ reference */
 
 .contact-page__help {
-  padding-top: 28px;
-  border-top: 1px solid var(--line-strong);
+  margin-top: auto;
+  padding-top: 32px;
   font-size: 15px;
   line-height: 1.7;
   color: var(--contact-secondary);
+}
+
+.contact-page__help p {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 /* Mobile and tablet */
@@ -2656,18 +2663,29 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
 /* Client Services — desktop column divider */
 
 @media (min-width: 821px) {
+
   .contact-page__grid {
     position: relative;
+  }
+
+  .contact-directory {
+    display: flex;
+    flex-direction: column;
   }
 
   .contact-page__grid::before {
     content: "";
     position: absolute;
-    top: 40px;
-    bottom: 56px;
+    top: 0;
+    bottom: 0;
     left: 50%;
     width: 1px;
-background: var(--line);
-     pointer-events: none;
+    background: var(--line-strong);
+    pointer-events: none;
   }
+
+  .contact-form__status:empty {
+    margin-top: -24px;
+  }
+
 }
