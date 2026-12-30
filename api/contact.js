@@ -96,8 +96,13 @@ module.exports = async (req, res) => {
     });
   }
 
+  let stage = "Rate limiter initialization";
+
   try {
     const limits = getContactLimits();
+
+    // Individual rate limit.
+    stage = "IP rate limiting";
 
     const limit = await limits.contactLimit.limit(
       clientIp(req)
@@ -112,6 +117,9 @@ module.exports = async (req, res) => {
         error: "Too many inquiries. Please try again later."
       });
     }
+
+    // Validate submitted information.
+    stage = "Form validation";
 
     const body = req.body || {};
 
@@ -128,8 +136,11 @@ module.exports = async (req, res) => {
       });
     }
 
-    if (!name || name.length > 100 ||
-        /[\r\n]/.test(name)) {
+    if (
+      !name ||
+      name.length > 100 ||
+      /[\r\n]/.test(name)
+    ) {
       return res.status(400).json({
         error: "Please enter a valid name."
       });
@@ -168,6 +179,9 @@ module.exports = async (req, res) => {
       });
     }
 
+    // Determine destination and sender configuration.
+    stage = "Email configuration";
+
     const route = ROUTES[category];
     const resend = getResend();
     const from = process.env.CONTACT_EMAIL_FROM;
@@ -177,6 +191,8 @@ module.exports = async (req, res) => {
     }
 
     // Protect email sending capacity across all visitors.
+    stage = "Global rate limiting";
+
     const global = await limits.globalLimit.limit("all");
 
     if (global.reason === "timeout") {
@@ -188,6 +204,9 @@ module.exports = async (req, res) => {
         error: "Please try again later or contact us by email."
       });
     }
+
+    // Send inquiry through Resend.
+    stage = "Resend email sending";
 
     const { data, error } = await resend.emails.send({
       from,
@@ -210,15 +229,28 @@ module.exports = async (req, res) => {
     });
 
     if (error || !data?.id) {
+      console.error("[contact] Resend rejection", {
+        type: error?.name,
+        status: error?.statusCode
+      });
+
       throw new Error("Resend rejected inquiry");
     }
+
+    console.log("[contact] Inquiry accepted by Resend");
 
     return res.status(200).json({
       ok: true
     });
 
   } catch (e) {
-    console.error("[contact] Inquiry submission failed");
+    console.error("[contact] Inquiry submission failed", {
+      stage,
+      errorType: e?.name,
+      resendConfigured: Boolean(process.env.RESEND_API_KEY),
+      senderConfigured: Boolean(process.env.CONTACT_EMAIL_FROM),
+      rateLimitTimeout: e?.message === "Rate limit unavailable"
+    });
 
     return res.status(503).json({
       error: "We could not send your inquiry. Please try again or contact us by email."
