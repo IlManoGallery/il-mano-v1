@@ -2349,3 +2349,135 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
     min-width: 0;
   }
 }
+/* ─── Client Services ─────────────────────────────── */
+
+.contact-page {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.contact-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 100px);
+  padding: 36px 0 56px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.contact-directory h2,
+.contact-inquiry h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+
+.contact-directory__row {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.contact-directory__row dt {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.contact-directory__row dd {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.contact-directory a,
+.contact-form__privacy a,
+.contact-page__help a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.contact-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contact-form__field label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.contact-form__field input,
+.contact-form__field select,
+.contact-form__field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.contact-form__field textarea {
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  resize: vertical;
+}
+
+.contact-page :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.contact-form__privacy,
+.contact-form__status {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.contact-form__submit {
+  width: 100%;
+  min-height: 50px;
+  padding: 16px 24px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contact-page__help {
+  padding-top: 28px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 14px;
+}
+
+@media (max-width: 820px) {
+  .contact-page__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .contact-directory h2,
+  .contact-inquiry h2 {
+    font-size: 28px;
+  }
+}
