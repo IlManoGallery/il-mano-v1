@@ -2717,8 +2717,18 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
 /* Client Services — mobile section divider */
 
 @media (max-width: 820px) {
+
+  .contact-directory__row {
+    border-bottom: none;
+  }
+
+  .contact-directory__row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
   .contact-inquiry {
     padding-top: 28px;
     border-top: 1px solid var(--line-strong);
   }
+
 }
