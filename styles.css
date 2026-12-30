@@ -2653,3 +2653,21 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
     transition: none;
   }
 }
+/* Client Services — desktop column divider */
+
+@media (min-width: 821px) {
+  .contact-page__grid {
+    position: relative;
+  }
+
+  .contact-page__grid::before {
+    content: "";
+    position: absolute;
+    top: 40px;
+    bottom: 56px;
+    left: 50%;
+    width: 1px;
+    background: var(--line-strong);
+    pointer-events: none;
+  }
+}
