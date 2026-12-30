@@ -2722,9 +2722,6 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
     border-bottom: none;
   }
 
-  .contact-directory__row:last-child {
-    border-bottom: 1px solid var(--line);
-  }
 
   .contact-inquiry {
     padding-top: 28px;
