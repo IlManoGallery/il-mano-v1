@@ -90,10 +90,6 @@ const Hero = () => {
       <div className="hero__veil" />
       <div className="hero__inner">
         <div className="hero__bottom">
-          <h1 className="hero__title">
-            <span className="line"><span>American</span></span>
-            <span className="line"><span><em>Iconography.</em></span></span>
-          </h1>
           <div className="hero__meta">
             <p>At Il Mano Gallery, we envision a world where art, fashion, and philanthropy come together to inspire connection, creativity, and meaningful change.</p>
             <a href="/clothing" className="hero__cta" data-magnet>
