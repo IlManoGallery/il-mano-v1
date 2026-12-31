@@ -287,14 +287,18 @@ const ContactPage = () => {
                 />
               </div>
 
-<p className="contact-form__notice">
-  Please do not include sensitive personal or financial
-  information in your inquiry.
-</p>
-  Your information will be handled in
-                accordance with our{" "}
-                <a href="/privacy">Privacy Policy</a>.
-              </p>
+<div className="contact-form__disclosures">
+  <p className="contact-form__notice">
+    Please do not include sensitive personal or financial
+    information in your inquiry.
+  </p>
+
+  <p className="contact-form__privacy">
+    Your information will be handled in
+    accordance with our{" "}
+    <a href="/privacy">Privacy Policy</a>.
+  </p>
+</div>
 
               <button
   className="contact-form__submit"
