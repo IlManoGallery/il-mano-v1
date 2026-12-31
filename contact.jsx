@@ -68,7 +68,7 @@ const ContactPage = () => {
 
       setStatus("success");
       setFeedback(
-        "Thank you for contacting IL MANO. Your inquiry has been submitted."
+        "Thank you for contacting IL MANO. Your inquiry has been received. Our Client Services team will be in touch shortly."
       );
 
     } catch (error) {
@@ -287,8 +287,11 @@ const ContactPage = () => {
                 />
               </div>
 
-              <p className="contact-form__privacy">
-                Your information will be handled in
+<p className="contact-form__notice">
+  Please do not include sensitive personal or financial
+  information in your inquiry.
+</p>
+  Your information will be handled in
                 accordance with our{" "}
                 <a href="/privacy">Privacy Policy</a>.
               </p>
