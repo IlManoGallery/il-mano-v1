@@ -2523,12 +2523,23 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
   outline-offset: 4px;
 }
 
-/* Privacy disclosure */
+/* Contact form disclosures */
 
+.contact-form__notice,
 .contact-form__privacy {
   font-size: 13px;
   line-height: 1.75;
   color: var(--contact-secondary);
+}
+
+.contact-form__disclosures {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-form__disclosures p {
+  margin: 0;
 }
 
 /* Submission button */
