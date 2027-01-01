@@ -5,7 +5,7 @@ const InfoPage = ({ slug }) => {
   if (!page) return <NotFoundBody />;
 
   const isShippingPage = slug === "shipping-returns";
-
+const isCommitmentsPage = slug === "code-of-conduct";
   const renderItem = (it, j) => (
     <div className="info-page__qa" key={j}>
       <h3>{it.q}</h3>
@@ -23,11 +23,15 @@ const InfoPage = ({ slug }) => {
         transparent={false}
       />
 
-      <main className={"info-page" + (isShippingPage ? " info-page--shipping" : "")}>
-
+<main
+  className={
+    "info-page" +
+    (isShippingPage ? " info-page--shipping" : "") +
+    (isCommitmentsPage ? " info-page--commitments" : "")
+  }
+>
         <header className="info-page__head">
-          <div className="section__index">— {page.eyebrow}</div>
-
+<div className="section__index">{page.eyebrow}</div>
           <h1
             className="section__title"
             dangerouslySetInnerHTML={{ __html: page.title }}
