@@ -1798,7 +1798,27 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
 .info-page__qa { margin-top: 20px; }
 .info-page__qa h3 { font-size: 14px; font-weight: 550; margin-bottom: 6px; }
 .info-page__qa p { color: var(--mid); line-height: 1.7; max-width: 62ch; }
+/* ─── Our Commitments ─── */
 
+.info-page--commitments {
+  max-width: 1280px;
+}
+
+.info-page--commitments .info-page__head {
+  max-width: none;
+  margin-bottom: 48px;
+}
+
+.info-page--commitments .section__title {
+  max-width: none;
+}
+
+.info-page--commitments .info-page__intro {
+  max-width: 80ch;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
 /* ─── Responsive ───────────────────────────────────────────── */
 @media (max-width: 1100px) {
   .pdp__grid { grid-template-columns: 1fr; }
