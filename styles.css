@@ -1824,7 +1824,9 @@ color: #514d47;
   padding: 36px 0;
   border-top: 1px solid var(--line-strong);
 }
-
+.info-page--commitments .info-page__section:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
 .info-page--commitments .info-page__section h2 {
   font-size: 30px;
   font-weight: 400;
