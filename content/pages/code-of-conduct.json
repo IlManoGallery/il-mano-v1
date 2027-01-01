@@ -1,19 +1,42 @@
 {
-  "eyebrow": "Legal",
-  "title": "Code of <em>conduct.</em>",
-  "intro": "How we expect people to treat each other, on this site and in any community spaces we run.",
+  "eyebrow": "Responsibility",
+  "title": "Our <em>Commitments.</em>",
+  "intro": "The principles that guide IL MANO extend beyond the pieces we create. They shape how we conduct business, approach craftsmanship, build relationships, and engage with our community. Our commitments reflect the standards to which we hold ourselves and those with whom we work.",
   "sections": [
     {
-      "heading": "Our standard",
-      "body": "IL MANO is committed to providing a respectful, harassment-free experience for everyone — customers, staff, and partners — regardless of background, identity, or how they found us."
+      "id": "respect-inclusion",
+      "heading": "Respect & Inclusion",
+      "body": "We believe every individual deserves to be treated with dignity and respect. IL MANO is committed to fostering an inclusive environment for our customers, team members, collaborators, and wider community, regardless of background, identity, or personal beliefs."
     },
     {
-      "heading": "Not tolerated",
-      "body": "Harassment, hate speech, threats, fraud, or abuse directed at our staff or other customers (including in reviews, emails, or support channels) will not be tolerated and may result in your account or order being refused or cancelled."
+      "id": "integrity-accountability",
+      "heading": "Integrity & Accountability",
+      "body": "We are committed to conducting our business with honesty, integrity, and transparency. We hold ourselves accountable to the standards that define our brand. By honoring our commitments, we strive to earn and maintain the trust of our customers, collaborators, and business partners."
     },
     {
-      "heading": "Reporting a concern",
-      "body": "If you experience or witness a violation of this code, please email info@ilmanogallery.com and we will review it promptly."
+      "id": "craftsmanship-quality",
+      "heading": "Craftsmanship & Quality",
+      "body": "We approach every piece with a commitment to thoughtful design, quality materials, and attention to detail. Craftsmanship is fundamental to the identity of IL MANO and guides every stage of our creative and manufacturing process. Our commitment to quality extends from the initial design to the finished piece and beyond. We strive to create enduring garments that can be worn and enjoyed for years to come."
+    },
+    {
+      "id": "responsible-partnerships",
+      "heading": "Responsible Partnerships",
+      "body": "We approach our partnerships with the same care and consideration that guide our own business. We seek to work with individuals and organizations that share our commitment to integrity, mutual respect, and responsible business practices. We believe meaningful partnerships are built on trust, open communication, and a shared commitment to maintaining high standards."
+    },
+    {
+      "id": "charitable-commitments",
+      "heading": "Charitable Commitments",
+      "body": "We are committed to transparency in all charitable initiatives. For each charitable collaboration, we clearly communicate the intended beneficiary and how contributions are determined. We disclose the total amount raised and donated, ensuring that all funds designated for charitable purposes are transferred directly to the intended beneficiary."
+    },
+    {
+      "id": "standards-of-conduct",
+      "heading": "Standards of Conduct",
+      "body": "We expect all interactions within the IL MANO community to reflect the principles of respect, integrity, and professionalism. Harassment, discrimination, hate speech, threats, fraud, and abusive behavior toward our customers, team members, or partners will not be tolerated. We reserve the right to take action when deemed appropriate to protect the well-being of our community and uphold these standards."
+    },
+    {
+      "id": "reporting-a-concern",
+      "heading": "Reporting a Concern",
+      "body": "We welcome individuals to raise concerns regarding conduct or practices that may be inconsistent with our commitments. Concerns may be directed to our Client Services team and will be reviewed with care, discretion, and impartiality. We value open communication as an essential part of maintaining the standards that define IL MANO."
     }
   ]
 }
