@@ -7,7 +7,7 @@
       "links": [
         { "label": "Our Story", "href": "/our-story" },
         { "label": "FAQ", "href": "/faq" },
-        { "label": "Code of Conduct", "href": "/code-of-conduct" }
+        { "label": "Our Commitments", "href": "/code-of-conduct" }
       ]
     },
     {
@@ -30,6 +30,6 @@
   "legalLinks": [
     { "label": "Terms", "href": "/terms" },
     { "label": "Privacy", "href": "/privacy" },
-    { "label": "Code of Conduct", "href": "/code-of-conduct" }
+    { "label": "Our Commitments", "href": "/code-of-conduct" }
   ]
 }
