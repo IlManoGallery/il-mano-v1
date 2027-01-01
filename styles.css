@@ -1817,7 +1817,7 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
   max-width: 80ch;
   font-size: 16px;
   line-height: 1.75;
-  color: var(--ink-soft);
+color: #514d47;
 }
 
 .info-page--commitments .info-page__section {
