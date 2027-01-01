@@ -3,6 +3,13 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+  {
+    "source": "/code-of-conduct",
+    "destination": "/our-commitments",
+    "permanent": true
+  }
+],
   "headers": [
     {
       "source": "/assets/(.*)",
