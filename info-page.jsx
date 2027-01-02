@@ -121,8 +121,17 @@ const isCommitmentsPage = slug === "code-of-conduct";
                   </>
                 ) : (
                   <>
-                    {s.body && <p>{s.body}</p>}
-
+{s.body && (
+  <p>
+    {isCommitmentsPage && s.id === "reporting-a-concern"
+      ? s.body.split(/(Client Services)/).map((part, index) =>
+          part === "Client Services"
+            ? <a key={index} href="/contact">{part}</a>
+            : part
+        )
+      : s.body}
+  </p>
+)}
                     {items.map(renderItem)}
                   </>
                 )}
