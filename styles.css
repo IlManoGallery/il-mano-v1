@@ -1798,7 +1798,7 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
 .info-page__qa { margin-top: 20px; }
 .info-page__qa h3 { font-size: 14px; font-weight: 550; margin-bottom: 6px; }
 .info-page__qa p { color: var(--mid); line-height: 1.7; max-width: 62ch; }
-/* ─── Our Commitments ─── */
+/* — Our Commitments — */
 
 .info-page--commitments {
   max-width: 1280px;
@@ -1814,21 +1814,23 @@ body[data-surface="dark"] .cta:hover { background: var(--tobacco); }
 }
 
 .info-page--commitments .info-page__intro {
-  max-width: 80ch;
+  max-width: 72ch;
   font-size: 16px;
   line-height: 1.75;
-color: #514d47;
+  color: #514d47;
 }
 
 .info-page--commitments .info-page__section {
-  padding: 36px 0;
-  border-top: 1px solid var(--line-strong);
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
 }
+
 .info-page--commitments .info-page__section:last-child {
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
+
 .info-page--commitments .info-page__section h2 {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 400;
   line-height: 1.2;
   margin: 0;
@@ -1853,12 +1855,33 @@ color: #514d47;
   margin: 0;
 }
 
+.info-page--commitments .info-page__section a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.info-page--commitments .info-page__section a:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
 @media (min-width: 821px) {
+  .info-page--commitments .info-page__head,
   .info-page--commitments .info-page__section {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 64px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 64px;
     align-items: start;
+  }
+
+  .info-page--commitments .info-page__head .section__index,
+  .info-page--commitments .info-page__head .section__title {
+    grid-column: 1 / -1;
+  }
+
+  .info-page--commitments .info-page__intro {
+    grid-column: 2;
   }
 }
 
